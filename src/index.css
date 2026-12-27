@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Official Indonesian A4 Document Print Styling */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+    font-size: 10.5pt;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-full-width {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+
+  .print-document-sheet {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+  }
+
+  .print-break-inside-avoid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-page-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+  }
+
+  th,
+  td {
+    border-color: #334155 !important;
+  }
+
+  .meta-table td,
+  .meta-outer-table > tbody > tr > td,
+  .lkpd-id-table > tbody > tr > td,
+  .signature-table td,
+  .hanging-list-table td {
+    border: none !important;
+  }
+
+  .kop-surat-img {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+  }
+}
+
+/* Aligned Colon Key-Value Tables (Screen + Print + Word Export) */
+.meta-outer-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.meta-outer-table > tbody > tr > td {
+  vertical-align: top;
+  padding: 0;
+  border: none;
+}
+
+.meta-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.meta-table td {
+  vertical-align: top;
+  padding: 2px 0;
+  border: none;
+}
+
+.meta-table td.meta-label {
+  white-space: nowrap;
+  padding-right: 6px;
+}
+
+.meta-table td.meta-colon {
+  width: 12px;
+  text-align: center;
+  padding-right: 6px;
+}
+
+.meta-table td.meta-value {
+  width: 100%;
+}
+
+.lkpd-id-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.lkpd-id-table > tbody > tr > td {
+  vertical-align: top;
+  padding: 0;
+  border: none;
+}
+
+@layer components {
+  /* Hanging-Indent Numbering Table (Screen + Print + Word Export) */
+  .hanging-list-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .hanging-list-table td {
+    vertical-align: top;
+    border: none;
+    padding: 0 0 4px 0;
+    line-height: 1.55;
+  }
+
+  .hanging-list-table td.hanging-num {
+    width: 24px;
+    min-width: 24px;
+    padding-right: 6px;
+    white-space: nowrap;
+    color: #334155;
+  }
+
+  .hanging-list-table td.hanging-text {
+    width: 100%;
+    text-align: justify;
+  }
+
+  /* Comfortable Textbook Paragraph Typography for Bahan Ajar (Screen + Print + Word Export) */
+  .bahan-paragraph {
+    text-align: justify;
+    text-indent: 1.75rem;
+    line-height: 1.75;
+    margin: 0 0 0.7rem 0;
+  }
+
+  .bahan-paragraph:last-child {
+    margin-bottom: 0;
+  }
+
+  .bahan-indent-block {
+    padding-left: 1.75rem;
+  }
+}

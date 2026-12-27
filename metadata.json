@@ -1,0 +1,6 @@
+{
+  "name": "SMART TEACHER AI",
+  "description": "Generator Perangkat Pembelajaran Guru Berbasis Artificial Intelligence untuk SD, SMP, SMA, dan SMK. Pengembang: Agus Hartoyo, S.Pd.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
